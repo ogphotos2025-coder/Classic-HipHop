@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Hip Hop Radio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cinzel', serif;
+            background: radial-gradient(ellipse at center, #3d2817 0%, #1a0f08 100%);
+            color: #f4e4c1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .radio-container {
+            max-width: 600px;
+            width: 100%;
+            background: linear-gradient(145deg, #4a3728, #2d1f15);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.8),
+                inset 0 2px 5px rgba(255, 255, 255, 0.1),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.5);
+            border: 8px solid #8b6914;
+            position: relative;
+        }
+        
+        .radio-container::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid #d4af37;
+            border-radius: 25px;
+            pointer-events: none;
+        }
+        
+        .decorative-grill {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                #1a0f08 0px,
+                #1a0f08 3px,
+                #4a3728 3px,
+                #4a3728 6px
+            );
+            border-radius: 10px;
+        }
+        
+        h1 {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 2.5em;
+            text-align: center;
+            margin: 30px 0 10px 0;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #c9a961;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+        
+        .vinyl-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            perspective: 1000px;
+        }
+        
+        .vinyl {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at center,
+                #1a1a1a 0%,
+                #1a1a1a 20%,
+                #000 20%,
+                #000 22%,
+                #1a1a1a 22%,
+                #1a1a1a 25%,
+                #000 25%,
+                #000 27%,
+                #1a1a1a 27%,
+                #1a1a1a 30%,
+                #000 30%
+            );
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9);
+            animation: spin 3s linear infinite paused;
+        }
+        
+        .vinyl.playing {
+            animation-play-state: running;
+        }
+        
+        .vinyl::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #8b4513 0%, #5c2e0a 100%);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+        
+        .vinyl::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #1a1a1a;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .now-playing {
+            background: linear-gradient(145deg, #1a0f08, #0d0704);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.8);
+            border: 3px solid #8b6914;
+        }
+        
+        .now-playing h2 {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #d4af37;
+        }
+        
+        .now-playing p {
+            font-size: 1.2em;
+            color: #f4e4c1;
+            font-family: 'Cinzel', serif;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            background: radial-gradient(circle at 30% 30%, #d4af37, #8b6914);
+            border: 3px solid #4a3728;
+            padding: 15px 25px;
+            font-size: 1em;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.5),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+            color: #1a0f08;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 7px 20px rgba(212, 175, 55, 0.4),
+                inset 0 1px 2px rgba(255, 255, 255, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .playlist {
+            background: linear-gradient(145deg, #0d0704, #1a0f08);
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 3px solid #8b6914;
+            box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.8);
+        }
+        
+        .playlist h3 {
+            font-family: 'UnifrakturMaguntia', cursive;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+        
+        .track {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(74, 55, 40, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .track:hover {
+            background: rgba(139, 105, 20, 0.3);
+            border-left-color: #d4af37;
+            transform: translateX(5px);
+        }
+        
+        .track.active {
+            background: rgba(139, 105, 20, 0.5);
+            border-left-color: #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .track-name {
+            font-size: 1em;
+            color: #f4e4c1;
+            font-weight: bold;
+        }
+        
+        .track-artist {
+            font-size: 0.85em;
+            color: #c9a961;
+            font-style: italic;
+        }
+        
+        .playlist::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .playlist::-webkit-scrollbar-track {
+            background: #1a0f08;
+            border-radius: 10px;
+        }
+        
+        .playlist::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #d4af37, #8b6914);
+            border-radius: 10px;
+        }
+        
+        .corner-ornament {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 3px solid #d4af37;
+        }
+        
+        .corner-ornament.top-left {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+            border-radius: 15px 0 0 0;
+        }
+        
+        .corner-ornament.top-right {
+            top: 15px;
+            right: 15px;
+            border-left: none;
+            border-bottom: none;
+            border-radius: 0 15px 0 0;
+        }
+        
+        .corner-ornament.bottom-left {
+            bottom: 15px;
+            left: 15px;
+            border-right: none;
+            border-top: none;
+            border-radius: 0 0 0 15px;
+        }
+        
+        .corner-ornament.bottom-right {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+            border-radius: 0 0 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="radio-container">
+        <div class="decorative-grill"></div>
+        <div class="corner-ornament top-left"></div>
+        <div class="corner-ornament top-right"></div>
+        <div class="corner-ornament bottom-left"></div>
+        <div class="corner-ornament bottom-right"></div>
+        
+        <h1>Classic Hip Hop</h1>
+        <div class="subtitle">~ Broadcasting Since The Golden Era ~</div>
+        
+        <div class="vinyl-container">
+            <div class="vinyl" id="vinyl"></div>
+        </div>
+        
+        <div class="now-playing">
+            <h2>Now Playing</h2>
+            <p id="currentTrack">Select a Track</p>
+        </div>
+        
+        <div class="controls">
+            <button id="prevBtn">⏮ Prev</button>
+            <button id="playPauseBtn">▶ Play</button>
+            <button id="nextBtn">Next ⏭</button>
+        </div>
+        
+        <div class="playlist">
+            <h3>Tracklist</h3>
+            <div id="trackList"></div>
+        </div>
+        
+        <audio id="audioPlayer"></audio>
+    </div>
+    
+    <script>
+        const tracks = [
+            { name: "C.R.E.A.M.", artist: "Wu-Tang Clan", youtube: "https://www.youtube.com/watch?v=PBwAxmrE194" },
+            { name: "Shook Ones Pt. II", artist: "Mobb Deep", youtube: "https://www.youtube.com/watch?v=0NUX4tW5pps" },
+            { name: "The Message", artist: "Grandmaster Flash", youtube: "https://www.youtube.com/watch?v=O4o8TeqKhgY" },
+            { name: "Nuthin' but a 'G' Thang", artist: "Dr. Dre ft. Snoop Dogg", youtube: "https://www.youtube.com/watch?v=_qkP8SvHvaU" },
+            { name: "It Was a Good Day", artist: "Ice Cube", youtube: "https://www.youtube.com/watch?v=h4UqMyldS7Q" },
+            { name: "Juicy", artist: "The Notorious B.I.G.", youtube: "https://www.youtube.com/watch?v=_JZom_gVfuw" },
+            { name: "N.Y. State of Mind", artist: "Nas", youtube: "https://www.youtube.com/watch?v=hI8A14Qcv68" },
+            { name: "Electric Relaxation", artist: "A Tribe Called Quest", youtube: "https://www.youtube.com/watch?v=WHRnvjCkTsw" }
+        ];
+        
+        let currentIndex = 0;
+        let isPlaying = false;
+        
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const currentTrackEl = document.getElementById('currentTrack');
+        const trackListEl = document.getElementById('trackList');
+        const vinyl = document.getElementById('vinyl');
+        
+        function loadTrack(index) {
+            currentIndex = index;
+            currentTrackEl.textContent = `${tracks[index].name} - ${tracks[index].artist}`;
+            updatePlaylist();
+            // Open YouTube link
+            window.open(tracks[index].youtube, '_blank');
+        }
+        
+        function updatePlaylist() {
+            trackListEl.innerHTML = '';
+            tracks.forEach((track, index) => {
+                const trackDiv = document.createElement('div');
+                trackDiv.className = 'track' + (index === currentIndex ? ' active' : '');
+                trackDiv.innerHTML = `
+                    <div class="track-name">${track.name}</div>
+                    <div class="track-artist">${track.artist}</div>
+                `;
+                trackDiv.onclick = () => {
+                    loadTrack(index);
+                    vinyl.classList.add('playing');
+                    isPlaying = true;
+                    playPauseBtn.textContent = '⏸ Pause';
+                };
+                trackListEl.appendChild(trackDiv);
+            });
+        }
+        
+        function play() {
+            audioPlayer.play();
+            isPlaying = true;
+            playPauseBtn.textContent = '⏸ Pause';
+            vinyl.classList.add('playing');
+        }
+        
+        function pause() {
+            audioPlayer.pause();
+            isPlaying = false;
+            playPauseBtn.textContent = '▶ Play';
+            vinyl.classList.remove('playing');
+        }
+        
+        playPauseBtn.onclick = () => {
+            if (isPlaying) {
+                vinyl.classList.remove('playing');
+                isPlaying = false;
+                playPauseBtn.textContent = '▶ Play';
+            } else {
+                if (currentIndex >= 0) {
+                    window.open(tracks[currentIndex].youtube, '_blank');
+                    vinyl.classList.add('playing');
+                    isPlaying = true;
+                    playPauseBtn.textContent = '⏸ Pause';
+                }
+            }
+        };
+        
+        prevBtn.onclick = () => {
+            currentIndex = (currentIndex - 1 + tracks.length) % tracks.length;
+            loadTrack(currentIndex);
+            vinyl.classList.add('playing');
+            isPlaying = true;
+            playPauseBtn.textContent = '⏸ Pause';
+        };
+        
+        nextBtn.onclick = () => {
+            currentIndex = (currentIndex + 1) % tracks.length;
+            loadTrack(currentIndex);
+            vinyl.classList.add('playing');
+            isPlaying = true;
+            playPauseBtn.textContent = '⏸ Pause';
+        };
+        
+        audioPlayer.onended = () => {
+            nextBtn.click();
+        };
+        
+        loadTrack(0);
+    </script>
+</body>
+</html>
